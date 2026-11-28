@@ -59,7 +59,7 @@ pub async fn installs_uninstall(state: State<'_, AppState>, id: String) -> Resul
 #[tauri::command(rename = "installs::reveal")]
 pub async fn installs_reveal(state: State<'_, AppState>, id: String) -> Result<(), ErrorDto> {
     let install = state.installation_service.get(&id).await?;
-    install.reveal()?;
+    install.reveal().await?;
     Ok(())
 }
 

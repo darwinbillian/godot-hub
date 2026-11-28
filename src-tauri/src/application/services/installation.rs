@@ -162,9 +162,14 @@ impl InstallationHandle {
         Ok(())
     }
 
-    pub fn reveal(&self) -> Result<()> {
+    pub async fn reveal(&self) -> Result<()> {
         let executable = self.dir.join(&self.executable);
-        tauri_plugin_opener::reveal_item_in_dir(executable)?;
+        
+        tokio::task::spawn_blocking(|| -> Result<()> {
+            opener::reveal(executable)?;
+            Ok(())
+        }).await??;
+
         Ok(())
     }
 }

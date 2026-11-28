@@ -19,11 +19,12 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 anyhow = "1.0.103"
-async-trait = "0.1.89"
 async-stream = "0.3.6"
+async-trait = "0.1.89"
 bytes = "1.12.1"
 http-cache-reqwest = "0.16"
 itertools="0.15.0"
+opener = { version = "0.9.0", features = ["reveal"] }
 reqwest = { version = "0.12", features = ["stream"] }
 reqwest-middleware = "0.4"
 serde = { version = "1", features = ["derive"] }
